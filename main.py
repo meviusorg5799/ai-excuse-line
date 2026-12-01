@@ -23,8 +23,9 @@ def main() -> int:
     if "\n" in line or "\r" in line:
         print("error: entry.txt must contain a single line", file=sys.stderr)
         return 1
+    # Competition gate: a single non-empty line of 1-240 characters.
     if len(line) > 240:
-        print(f"error: entry is {len(line)} characters, limit is 240", file=sys.stderr)
+        print(f"error: entry is {len(line)} characters; valid range is 1-240", file=sys.stderr)
         return 1
 
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
